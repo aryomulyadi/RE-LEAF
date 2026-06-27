@@ -1,10 +1,12 @@
 extends Node
 
+enum SoundType { BUTTON, IMPACT, SKILL_HIT, PICKUP }
+
 var sound_dic: Dictionary = {
-	Sound.BUTTON: preload("uid://dbpta8vftvucu"),
-	Sound.IMPACT: preload("uid://hoishduykjq3"),
-	Sound.SKILL_HIT: preload("uid://dtpc6gb6vrixo"),
-	Sound.PICKUP: preload("uid://vyv1wcfafpsd")
+	SoundType.BUTTON: preload("uid://dbpta8vftvucu"),
+	SoundType.IMPACT: preload("uid://hoishduykjq3"),
+	SoundType.SKILL_HIT: preload("uid://dtpc6gb6vrixo"),
+	SoundType.PICKUP: preload("uid://vyv1wcfafpsd")
 }
 
 @export var stream_players: Array[AudioStreamPlayer]

@@ -1,0 +1,350 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scenes/wilted_plains/wilted_plains.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/wilted_plains/wilted_plains_hud.gd" id="2"]
+[ext_resource type="PackedScene" uid="uid://bqwht50xltf4h" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="TileSet" uid="uid://dp5a4o3o6pqw5" path="res://resources/floor.tres" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/farm_plot/farm_plot.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Resource/Rock.png" id="6"]
+[ext_resource type="Texture2D" path="res://Sprites/Items/Resource/Grass.png" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/heart_tree/heart_tree.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://Sprites/FX/Particle/Spark.png" id="9"]
+[ext_resource type="Texture2D" path="res://Sprites/FX/Particle/LeafPink.png" id="10"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(480, 16)
+
+[sub_resource type="RectangleShape2D" id="3"]
+size = Vector2(48, 32)
+
+[sub_resource type="RectangleShape2D" id="4"]
+size = Vector2(80, 64)
+
+[node name="WiltedPlains" type="Node2D"]
+script = ExtResource("1")
+player_scene = ExtResource("3")
+
+[node name="Terrain" type="Node2D" parent="."]
+
+[node name="Floor" type="TileMapLayer" parent="Terrain"]
+tile_map_data = PackedByteArray("AAD2//b/AAAAAAAAAAD2//f/AAAAAAAAAAD2//j/AAAAAAAAAAD2//n/AAAAAAAAAAD2//r/AAAAAAAAAAD2//v/AAAAAAAAAAD2//z/AAAAAAAAAAD2//3/AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD2/wAAAAAAAAAAAAD2/wEAAAAAAAAAAAD2/wIAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wQAAAAAAAAAAAD2/wUAAAAAAAAAAAD2/wYAAAAAAAAAAAD2/wcAAAAAAAAAAAD2/wgAAAAAAAAAAAD2/wkAAAAAAAAAAAD3//b/AAAAAAAAAAD3//f/AAAAAAAAAAD3//j/AAAAAAAAAAD3//n/AAAAAAAAAAD3//r/AAAAAAAAAAD3//v/AAAAAAAAAAD3//z/AAAAAAAAAAD3//3/AAAAAAAAAAD3//7/AAAAAAAAAAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD3/wIAAAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD3/wUAAAAAAAAAAAD3/wYAAAAAAAAAAAD3/wcAAAAAAAAAAAD3/wgAAAAAAAAAAAD3/wkAAAAAAAAAAAD4//b/AAAAAAAAAAD4//f/AAAAAAAAAAD4//j/AAAAAAAAAAD4//n/AAAAAAAAAAD4//r/AAAAAAAAAAD4//v/AAAAAAAAAAD4//z/AAAAAAAAAAD4//3/AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAD4/wAAAAAAAAAAAAD4/wEAAAAAAAAAAAD4/wIAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wUAAAAAAAAAAAD4/wYAAAAAAAAAAAD4/wcAAAAAAAAAAAD4/wgAAAAAAAAAAAD4/wkAAAAAAAAAAAD5//b/AAAAAAAAAAD5//f/AAAAAAAAAAD5//j/AAAAAAAAAAD5//n/AAAAAAAAAAD5//r/AAAAAAAAAAD5//v/AAAAAAAAAAD5//z/AAAAAAAAAAD5//3/AAAAAAAAAAD5//7/AAAAAAAAAAD5////AAAAAAAAAAD5/wAAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wUAAAAAAAAAAAD5/wYAAAAAAAAAAAD5/wcAAAAAAAAAAAD5/wgAAAAAAAAAAAD5/wkAAAAAAAAAAAD6//b/AAAAAAAAAAD6//f/AAAAAAAAAAD6//j/AAAAAAAAAAD6//n/AAAAAAAAAAD6//r/AAAAAAAAAAD6//v/AAAAAAAAAAD6//z/AAAAAAAAAAD6//3/AAAAAAAAAAD6//7/AAAAAAAAAAD6////AAAAAAAAAAD6/wAAAAAAAAAAAAD6/wEAAAAAAAAAAAD6/wIAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAD6/wUAAAAAAAAAAAD6/wYAAAAAAAAAAAD6/wcAAAAAAAAAAAD6/wgAAAAAAAAAAAD6/wkAAAAAAAAAAAD7//b/AAAAAAAAAAD7//f/AAAAAAAAAAD7//j/AAAAAAAAAAD7//n/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wUAAAAAAAAAAAD7/wYAAAAAAAAAAAD7/wcAAAAAAAAAAAD7/wgAAAAAAAAAAAD7/wkAAAAAAAAAAAD8//b/AAAAAAAAAAD8//f/AAAAAAAAAAD8//j/AAAAAAAAAAD8//n/AAAAAAAAAAD8//r/AAAAAAAAAAD8//v/AAAAAAAAAAD8//z/AAAAAAAAAAD8//3/AAAAAAAAAAD8//7/AAAAAAAAAAD8////AAAAAAAAAAD8/wAAAAAAAAAAAAD8/wEAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wUAAAAAAAAAAAD8/wYAAAAAAAAAAAD8/wcAAAAAAAAAAAD8/wgAAAAAAAAAAAD8/wkAAAAAAAAAAAD9//b/AAAAAAAAAAD9//f/AAAAAAAAAAD9//j/AAAAAAAAAAD9//n/AAAAAAAAAAD9//r/AAAAAAAAAAD9//v/AAAAAAAAAAD9//z/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD9/wAAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD9/wYAAAAAAAAAAAD9/wcAAAAAAAAAAAD9/wgAAAAAAAAAAAD9/wkAAAAAAAAAAAD+//b/AAAAAAAAAAD+//f/AAAAAAAAAAD+//j/AAAAAAAAAAD+//n/AAAAAAAAAAD+//r/AAAAAAAAAAD+//v/AAAAAAAAAAD+//z/AAAAAAAAAAD+//3/AAAAAAAAAAD+//7/AAAAAAAAAAD+////AAAAAAAAAAD+/wAAAAAAAAAAAAD+/wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wYAAAAAAAAAAAD+/wcAAAAAAAAAAAD+/wgAAAAAAAAAAAD+/wkAAAAAAAAAAAD///b/AAAAAAAAAAD///f/AAAAAAAAAAD///j/AAAAAAAAAAD///n/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAD//wYAAAAAAAAAAAD//wcAAAAAAAAAAAD//wgAAAAAAAAAAAD//wkAAAAAAAAAAAAAAPb/AAAAAAAAAAAAAPf/AAAAAAAAAAAAAPj/AAAAAAAAAAAAAPn/AAAAAAAAAAAAAPr/AAAAAAAAAAAAAPv/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAPb/AAAAAAAAAAABAPf/AAAAAAAAAAABAPj/AAAAAAAAAAABAPn/AAAAAAAAAAABAPr/AAAAAAAAAAABAPv/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAABAAAAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAACAPb/AAAAAAAAAAACAPf/AAAAAAAAAAACAPj/AAAAAAAAAAACAPn/AAAAAAAAAAACAPr/AAAAAAAAAAACAPv/AAAAAAAAAAACAPz/AAAAAAAAAAACAP3/AAAAAAAAAAACAP7/AAAAAAAAAAACAP//AAAAAAAAAAACAAAAAAAAAAAAAAACAAEAAAAAAAAAAAACAAIAAAAAAAAAAAACAAMAAAAAAAAAAAACAAQAAAAAAAAAAAACAAUAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAADAPb/AAAAAAAAAAADAPf/AAAAAAAAAAADAPj/AAAAAAAAAAADAPn/AAAAAAAAAAADAPr/AAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAADAAAAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAAEAPb/AAAAAAAAAAAEAPf/AAAAAAAAAAAEAPj/AAAAAAAAAAAEAPn/AAAAAAAAAAAEAPr/AAAAAAAAAAAEAPv/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP//AAAAAAAAAAAEAAAAAAAAAAAAAAAEAAEAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAPb/AAAAAAAAAAAFAPf/AAAAAAAAAAAFAPj/AAAAAAAAAAAFAPn/AAAAAAAAAAAFAPr/AAAAAAAAAAAFAPv/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAAAAAAAAAAFAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAPb/AAAAAAAAAAAGAPf/AAAAAAAAAAAGAPj/AAAAAAAAAAAGAPn/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAPb/AAAAAAAAAAAHAPf/AAAAAAAAAAAHAPj/AAAAAAAAAAAHAPn/AAAAAAAAAAAHAPr/AAAAAAAAAAAHAPv/AAAAAAAAAAAHAPz/AAAAAAAAAAAHAP3/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP//AAAAAAAAAAAHAAAAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAPb/AAAAAAAAAAAIAPf/AAAAAAAAAAAIAPj/AAAAAAAAAAAIAPn/AAAAAAAAAAAIAPr/AAAAAAAAAAAIAPv/AAAAAAAAAAAIAPz/AAAAAAAAAAAIAP3/AAAAAAAAAAAIAP7/AAAAAAAAAAAIAP//AAAAAAAAAAAIAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAPb/AAAAAAAAAAAJAPf/AAAAAAAAAAAJAPj/AAAAAAAAAAAJAPn/AAAAAAAAAAAJAPr/AAAAAAAAAAAJAPv/AAAAAAAAAAAJAPz/AAAAAAAAAAAJAP3/AAAAAAAAAAAJAP7/AAAAAAAAAAAJAP//AAAAAAAAAAAJAAAAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAA=")
+tile_set = ExtResource("4")
+
+[node name="WorldBounds" type="StaticBody2D" parent="."]
+
+[node name="TopWall" type="CollisionShape2D" parent="WorldBounds"]
+shape = SubResource("2")
+position = Vector2(0, -320)
+
+[node name="BottomWall" type="CollisionShape2D" parent="WorldBounds"]
+shape = SubResource("2")
+position = Vector2(0, 320)
+
+[node name="LeftWall" type="CollisionShape2D" parent="WorldBounds"]
+shape = SubResource("1")
+position = Vector2(-320, 0)
+
+[node name="RightWall" type="CollisionShape2D" parent="WorldBounds"]
+shape = SubResource("1")
+position = Vector2(320, 0)
+
+[node name="DirtPaths" type="Node2D" parent="."]
+
+[node name="PathSpawnToHeart" type="ColorRect" parent="DirtPaths"]
+position = Vector2(0, 100)
+offset_left = -8
+offset_top = -180
+offset_right = 8
+offset_bottom = 180
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToFarm" type="ColorRect" parent="DirtPaths"]
+position = Vector2(35, 30)
+offset_left = -35
+offset_top = -8
+offset_right = 35
+offset_bottom = 8
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToPond" type="ColorRect" parent="DirtPaths"]
+position = Vector2(-100, -60)
+offset_left = -100
+offset_top = -8
+offset_right = 100
+offset_bottom = 8
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToDeadTreesH" type="ColorRect" parent="DirtPaths"]
+position = Vector2(-60, -80)
+offset_left = -60
+offset_top = -8
+offset_right = 60
+offset_bottom = 8
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToDeadTreesV" type="ColorRect" parent="DirtPaths"]
+position = Vector2(-120, -140)
+offset_left = -8
+offset_top = -60
+offset_right = 8
+offset_bottom = 60
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToGrassH" type="ColorRect" parent="DirtPaths"]
+position = Vector2(60, -80)
+offset_left = -60
+offset_top = -8
+offset_right = 60
+offset_bottom = 8
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToGrassV" type="ColorRect" parent="DirtPaths"]
+position = Vector2(120, -140)
+offset_left = -8
+offset_top = -60
+offset_right = 8
+offset_bottom = 60
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="PathToFarmFuture" type="ColorRect" parent="DirtPaths"]
+position = Vector2(155, 30)
+offset_left = -55
+offset_top = -8
+offset_right = 55
+offset_bottom = 8
+color = Color(0.42, 0.30, 0.23, 1)
+
+[node name="Pond" type="StaticBody2D" parent="."]
+position = Vector2(-200, -60)
+
+[node name="Visual" type="ColorRect" parent="Pond"]
+offset_left = -32
+offset_top = -20
+offset_right = 32
+offset_bottom = 20
+color = Color(0.2, 0.5, 0.8, 0.7)
+
+[node name="Collision" type="CollisionShape2D" parent="Pond"]
+shape = SubResource("3")
+
+[node name="HeartTreeInstance" parent="." instance=ExtResource("8")]
+position = Vector2(0, -80)
+
+[node name="RestorationEffects" type="Node2D" parent="."]
+
+[node name="GlowDot1" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(-30, -120)
+texture = ExtResource("9")
+modulate = Color(1, 1, 0.6, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="GlowDot2" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(30, -120)
+texture = ExtResource("9")
+modulate = Color(1, 1, 0.6, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="GlowDot3" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(0, -140)
+texture = ExtResource("9")
+modulate = Color(1, 1, 0.6, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="GlowDot4" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(-25, -95)
+texture = ExtResource("9")
+modulate = Color(1, 1, 0.6, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="GlowDot5" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(25, -95)
+texture = ExtResource("9")
+modulate = Color(1, 1, 0.6, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="Flower1" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(-235, -192)
+texture = ExtResource("10")
+modulate = Color(1, 0.8, 0.9, 0)
+scale = Vector2(1.5, 1.5)
+
+[node name="Flower2" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(-248, -210)
+texture = ExtResource("10")
+modulate = Color(1, 0.7, 0.8, 0)
+scale = Vector2(1.2, 1.2)
+
+[node name="Flower3" type="Sprite2D" parent="RestorationEffects"]
+position = Vector2(-225, -202)
+texture = ExtResource("10")
+modulate = Color(1, 0.8, 0.9, 0)
+scale = Vector2(1.3, 1.3)
+
+[node name="FarmPlotArea" type="Node2D" parent="."]
+position = Vector2(70, 30)
+
+[node name="FarmPlot1" parent="FarmPlotArea" instance=ExtResource("5")]
+position = Vector2(0, 0)
+
+[node name="FarmPlot2" parent="FarmPlotArea" instance=ExtResource("5")]
+position = Vector2(40, 0)
+
+[node name="FarmPlot3" parent="FarmPlotArea" instance=ExtResource("5")]
+position = Vector2(80, 0)
+
+[node name="FarmPlot4" parent="FarmPlotArea" instance=ExtResource("5")]
+position = Vector2(120, 0)
+
+[node name="FutureFarmArea" type="Node2D" parent="."]
+position = Vector2(240, 0)
+
+[node name="FutureFarmLabel" type="Label" parent="FutureFarmArea"]
+offset_left = -44
+offset_top = -8
+offset_right = 44
+offset_bottom = 8
+theme_override_font_sizes/font_size = 10
+text = "Future Farm"
+horizontal_alignment = 1
+
+[node name="GuardianArea" type="Node2D" parent="."]
+position = Vector2(-160, 240)
+
+[node name="GuardianLabel" type="Label" parent="GuardianArea"]
+offset_left = -40
+offset_top = -8
+offset_right = 40
+offset_bottom = 8
+theme_override_font_sizes/font_size = 10
+text = "Guardians"
+horizontal_alignment = 1
+
+[node name="StoneArea" type="Node2D" parent="."]
+position = Vector2(-240, 240)
+
+[node name="Stone1" type="Sprite2D" parent="StoneArea"]
+texture = ExtResource("6")
+scale = Vector2(3, 3)
+
+[node name="Stone2" type="Sprite2D" parent="StoneArea"]
+position = Vector2(24, -8)
+texture = ExtResource("6")
+scale = Vector2(2, 2)
+
+[node name="Stone3" type="Sprite2D" parent="StoneArea"]
+position = Vector2(-16, 16)
+texture = ExtResource("6")
+scale = Vector2(2.5, 2.5)
+
+[node name="DeadTrees" type="Node2D" parent="."]
+position = Vector2(-240, -200)
+
+[node name="DeadTree1" type="ColorRect" parent="DeadTrees"]
+offset_left = -8
+offset_top = -24
+offset_right = 8
+offset_bottom = 0
+color = Color(0.4, 0.25, 0.1, 1)
+
+[node name="DeadTree1Top" type="ColorRect" parent="DeadTrees/DeadTree1"]
+position = Vector2(0, -28)
+offset_left = -12
+offset_top = -12
+offset_right = 12
+offset_bottom = 12
+color = Color(0.3, 0.15, 0.05, 1)
+
+[node name="DeadTree2" type="ColorRect" parent="DeadTrees"]
+position = Vector2(48, 16)
+offset_left = -8
+offset_top = -20
+offset_right = 8
+offset_bottom = 0
+color = Color(0.4, 0.25, 0.1, 1)
+
+[node name="DeadTree2Top" type="ColorRect" parent="DeadTrees/DeadTree2"]
+position = Vector2(0, -24)
+offset_left = -10
+offset_top = -10
+offset_right = 10
+offset_bottom = 10
+color = Color(0.3, 0.15, 0.05, 1)
+
+[node name="DeadTree3" type="ColorRect" parent="DeadTrees"]
+position = Vector2(-40, -48)
+offset_left = -6
+offset_top = -16
+offset_right = 6
+offset_bottom = 0
+color = Color(0.35, 0.2, 0.08, 1)
+
+[node name="DeadTree3Top" type="ColorRect" parent="DeadTrees/DeadTree3"]
+position = Vector2(0, -20)
+offset_left = -8
+offset_top = -8
+offset_right = 8
+offset_bottom = 8
+color = Color(0.25, 0.12, 0.03, 1)
+
+[node name="GrassPatches" type="Node2D" parent="."]
+position = Vector2(200, -200)
+
+[node name="Grass1" type="Sprite2D" parent="GrassPatches"]
+texture = ExtResource("7")
+scale = Vector2(2, 2)
+
+[node name="Grass2" type="Sprite2D" parent="GrassPatches"]
+position = Vector2(32, 16)
+texture = ExtResource("7")
+scale = Vector2(2.5, 2.5)
+
+[node name="Grass3" type="Sprite2D" parent="GrassPatches"]
+position = Vector2(-24, 32)
+texture = ExtResource("7")
+scale = Vector2(2, 2)
+
+[node name="Grass4" type="Sprite2D" parent="GrassPatches"]
+position = Vector2(16, -24)
+texture = ExtResource("7")
+scale = Vector2(1.5, 1.5)
+
+[node name="SpawnPos" type="Marker2D" parent="."]
+position = Vector2(0, 280)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+script = ExtResource("2")
+
+[node name="LifeEssenceLabel" type="Label" parent="HUD"]
+offset_left = 200.0
+offset_top = 20.0
+offset_right = 400.0
+offset_bottom = 50.0
+theme_override_font_sizes/font_size = 20
+text = "Life Essence: 0"
+horizontal_alignment = 1
+
+[node name="HeartTreeLabel" type="Label" parent="HUD"]
+offset_left = 140.0
+offset_top = 50.0
+offset_right = 400.0
+offset_bottom = 80.0
+theme_override_font_sizes/font_size = 20
+text = "Heart Tree Lv.1 | Next: 10 LE"
+horizontal_alignment = 1
+
+[node name="InteractionPrompt" type="Label" parent="HUD"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -40.0
+offset_right = 100.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 14
+text = "[Space] Interact"
+horizontal_alignment = 1

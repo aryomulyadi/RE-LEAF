@@ -5,7 +5,7 @@ signal on_equipment_changed
 
 const INVENTORY_SIZE: int = 30
 
-var inventory: Array[SlotData]
+var inventory: Array
 
 func _ready() -> void:
 	inventory.clear()
@@ -23,7 +23,7 @@ func get_empty_slot_indexes() -> Array[int]:
 
 # Search for an item and return the indices where it is found.
 # If with_space is true, only return stacks that can hold more items.
-func find_item_indexes(item: ItemData, with_space: bool = false) -> Array[int]:
+func find_item_indexes(item, with_space: bool = false) -> Array[int]:
 	var found: Array[int] = []
 	for i in inventory.size():
 		var slot = inventory[i]
@@ -35,18 +35,18 @@ func find_item_indexes(item: ItemData, with_space: bool = false) -> Array[int]:
 				found.append(i)
 	return found
 
-func get_slot(index: int) -> SlotData:
+func get_slot(index: int):
 	if index >= 0 and index < inventory.size():
 		return inventory[index]
 	return null
 
-func get_slot_item(index: int) -> ItemData:
+func get_slot_item(index: int):
 	var slot = get_slot(index)
 	if slot:
 		return slot.item
 	return null
 
-func count_item(item: ItemData) -> int:
+func count_item(item) -> int:
 	var total: int = 0
 	for slot in inventory:
 		if slot and slot.item == item:
@@ -57,7 +57,7 @@ func count_item(item: ItemData) -> int:
 
 #region Add / Remove
 
-func add_item(item: ItemData, amount: int = 1) -> void:
+func add_item(item, amount: int = 1) -> void:
 	if not item:
 		return
 	
@@ -90,7 +90,7 @@ func add_item(item: ItemData, amount: int = 1) -> void:
 	if added > 0:
 		on_inventory_changed.emit()
 
-func remove_item(item: ItemData, amount: int) -> void:
+func remove_item(item, amount: int) -> void:
 	var remaining = amount
 	
 	var slots = find_item_indexes(item)
@@ -100,7 +100,7 @@ func remove_item(item: ItemData, amount: int) -> void:
 		if remaining <= 0:
 			break
 		
-		var slot: SlotData = inventory[index]
+		var slot = inventory[index]
 		var take = min(slot.quantity, remaining)
 		slot.quantity -= take
 		remaining -= take
@@ -117,14 +117,14 @@ func remove_item(item: ItemData, amount: int) -> void:
 #region Equip
 
 func equip_item(slot_index: int) -> void:
-	var slot: SlotData = get_slot(slot_index)
+	var slot = get_slot(slot_index)
 	if not slot:
 		return
 	
 	if not slot.item is EquipData:
 		return
 	
-	var equip: EquipData = slot.item as EquipData
+	var equip = slot.item as EquipData
 	var equip_key: String = equip.get_equip_key()
 	
 	# Store current equipped item
@@ -143,7 +143,7 @@ func equip_item(slot_index: int) -> void:
 	on_inventory_changed.emit()
 	on_equipment_changed.emit()
 
-func unequip_item(equip_type: EquipData.EquipType) -> void:
+func unequip_item(equip_type) -> void:
 	var equip_key = GameData.equipment.keys()[equip_type]
 	var equipped_item = GameData.equipment[equip_key]
 	
@@ -163,7 +163,7 @@ func unequip_item(equip_type: EquipData.EquipType) -> void:
 #region Use Item
 
 func use_item(slot_index) -> void:
-	var slot: SlotData = inventory[slot_index]
+	var slot = inventory[slot_index]
 	if not slot: 
 		return
 	if not slot.item.is_consumable:
@@ -176,7 +176,7 @@ func use_item(slot_index) -> void:
 	on_inventory_changed.emit()
 
 func can_use_item(slot_index: int) -> bool:
-	var slot: SlotData = get_slot(slot_index)
+	var slot = get_slot(slot_index)
 	return slot and slot.item.is_consumable
 
 #endregion
@@ -195,8 +195,8 @@ func swap_slots(from_index: int, to_index: int) -> void:
 	on_inventory_changed.emit()
 
 func merge_slots(from_index: int, to_index: int) -> void:
-	var from_slot: SlotData = get_slot(from_index)
-	var to_slot: SlotData = get_slot(to_index)
+	var from_slot = get_slot(from_index)
+	var to_slot = get_slot(to_index)
 	
 	if not from_slot or not to_slot:
 		return

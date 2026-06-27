@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Releaf Valley"
 config/tags=PackedStringArray("udemy")
-run/main_scene="uid://clfcg8bov343g"
+run/main_scene="res://scenes/wilted_plains/wilted_plains.tscn"
 config/features=PackedStringArray("4.6", "Mobile")
 config/icon="res://icon.svg"
 
@@ -33,6 +33,7 @@ ResourceManager="*res://autloads/resource_manager.gd"
 HeartTreeManager="*res://autloads/heart_tree_manager.gd"
 GuardianManager="*res://autloads/guardian_manager.gd"
 SaveManager="*res://autloads/save_manager.gd"
+WorldRestorationManager="*res://autloads/world_restoration_manager.gd"
 
 [display]
 
@@ -94,6 +95,7 @@ skill_4={
 2d_physics/layer_1="World"
 2d_physics/layer_2="Player"
 2d_physics/layer_3="Enemy"
+2d_physics/layer_4="Interactable"
 
 [physics]
 

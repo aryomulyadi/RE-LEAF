@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PlantData" format=3]
+
+[ext_resource type="Script" path="res://data/plants/plant_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://dwnepoyjt1dm3" path="res://Sprites/Items/Food/Seed1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://dqnqxdneb4c6h" path="res://Sprites/Items/Resource/Grass.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://choehivpd1o0g" path="res://Sprites/Items/Food/TeaLeaf.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dw2ss4pbv4fex" path="res://Sprites/FX/Particle/Spark.png" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = "magic_sapling"
+display_name = "Magic Sapling"
+description = "A small sapling infused with faint magical energy. Grows into a humble Life Essence source."
+grow_time = 30.0
+life_essence_reward = 5
+rarity = 0
+sprite = ExtResource("4")
+growth_stages = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")]

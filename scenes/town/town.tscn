@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cmhvmetfs7x6r" path="res://scenes/ui/inventory_panel/inventory_slot.tscn" id="20_fwdo8"]
 [ext_resource type="PackedScene" uid="uid://cy3sbp6t3sybr" path="res://scenes/drop_item/drop_item.tscn" id="20_vky2r"]
 [ext_resource type="PackedScene" uid="uid://cowyfeekana07" path="res://scenes/ui/dialogue_panel/dialogue_panel.tscn" id="21_67633"]
+[ext_resource type="PackedScene" path="res://scenes/farm_plot/farm_plot.tscn" id="22_farmplot"]
 [ext_resource type="Resource" uid="uid://cdjytsy5y246l" path="res://data/potions/item_hp_small_2.tres" id="21_fwdo8"]
 [ext_resource type="PackedScene" uid="uid://b5v864kh7eoan" path="res://scenes/ui/quest_panel/quest_panel.tscn" id="21_lgkob"]
 [ext_resource type="Resource" uid="uid://bthql2avbt1tu" path="res://data/food/item_food_shrimp.tres" id="23_2e0dp"]
@@ -1206,9 +1207,8 @@ tile_set = SubResource("TileSet_6oxks")
 tile_map_data = PackedByteArray("AAD4/6T/AAAIAAcAAAD4/6X/AAAIAAgAAAD5/6T/AAAJAAcAAAD5/6X/AAAJAAgAAAD7/6T/AAAKAAcAAAD7/6X/AAAKAAgAAAD8/6T/AAALAAcAAAD8/6X/AAALAAgAAAD9/6T/AAAKAAcAAAD9/6X/AAAKAAgAAAD+/6T/AAALAAcAAAD+/6X/AAALAAgAAAAGAKT/AAAKAAcAAAAGAKX/AAAKAAgAAAAHAKT/AAALAAcAAAAHAKX/AAALAAgAAAAEAKT/AAAIAAcAAAAEAKX/AAAIAAgAAAAFAKT/AAAJAAcAAAAFAKX/AAAJAAgAAAACAKT/AAADAAcAAAACAKX/AAADAAgAAAADAKT/AAAEAAcAAAADAKX/AAAEAAgAAAD//6T/AAADAAcAAAD//6X/AAADAAgAAAAAAKT/AAAEAAcAAAAAAKX/AAAEAAgAAAD5/6j/AAAAAAkAAAD6/6j/AAADAAkAAAD6/6//AAACAAoAAAD7/6//AAADAAoAAAD8/6//AAAEAAoAAAADAK//AAACAAoAAAAEAK//AAADAAoAAAAFAK//AAAEAAoAAAABAKT/AAAAAAcAAAABAKX/AAAAAAgAAAA=")
 tile_set = ExtResource("4_8qmit")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1536168234 node_paths=PackedStringArray("skill_buttons")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1536168234]
 script = ExtResource("9_svnup")
-skill_buttons = [NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton2"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton3"), NodePath("ActionButtons/MarginContainer/HBoxContainer/EquippedSkillButton4")]
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1445453273]
 visible = false
@@ -1572,6 +1572,18 @@ amount = 50
 [node name="DropItem3" parent="." unique_id=1469687879 instance=ExtResource("20_vky2r")]
 position = Vector2(141, -116)
 item = ExtResource("24_s1uhr")
+
+[node name="FarmPlot1" parent="." unique_id=2000000001 instance=ExtResource("22_farmplot")]
+position = Vector2(50, 20)
+
+[node name="FarmPlot2" parent="." unique_id=2000000002 instance=ExtResource("22_farmplot")]
+position = Vector2(90, 20)
+
+[node name="FarmPlot3" parent="." unique_id=2000000003 instance=ExtResource("22_farmplot")]
+position = Vector2(130, 20)
+
+[node name="FarmPlot4" parent="." unique_id=2000000004 instance=ExtResource("22_farmplot")]
+position = Vector2(170, 20)
 
 [node name="EnemyZones" type="Node2D" parent="." unique_id=2053188707]
 process_mode = 2

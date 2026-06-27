@@ -31,6 +31,8 @@ A playable character inside a small world.
 
 # Phase 2 — Farming System
 
+Status: ✓ Complete
+
 Goals:
 
 * Farm Plot
@@ -47,6 +49,8 @@ Complete farming gameplay loop.
 ---
 
 # Phase 3 — Heart Tree
+
+Status: In Progress
 
 Goals:
 
@@ -171,3 +175,14 @@ Features:
 Current Objective:
 
 Complete one phase before moving to the next.
+✓ Project Conversion
+✓ World Conversion
+✓ Interaction Framework
+✓ FarmPlot
+✓ PlantData
+✓ World Rebuild
+✓ Core Farming Loop (Phase 5)
+
+⬇
+
+⭐ Heart Tree System (Phase 6)

@@ -1,7 +1,7 @@
 extends Node
 
-var player: Luma
-var hud: HUD
+var player
+var hud
 var navigation: TileMapLayer
 
 const DROP_ITEM_SCENE = preload("uid://cy3sbp6t3sybr")

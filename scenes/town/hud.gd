@@ -18,9 +18,11 @@ func _ready() -> void:
 	Refs.hud = self
 	EventBus.on_life_essence_updated.connect(_on_life_essence_updated)
 	EventBus.on_heart_tree_level_updated.connect(_on_heart_tree_level_updated)
+	EventBus.on_interaction_prompt_updated.connect(_on_interaction_prompt_updated)
 	disable_all_button_focus(self)
 	update_life_essence_display()
 	update_heart_tree_display()
+	interaction_prompt.hide()
 
 func disable_all_button_focus(node: Node) -> void:
 	if node is Button:
@@ -48,6 +50,10 @@ func _on_life_essence_updated(amount: float) -> void:
 
 func _on_heart_tree_level_updated(level: int) -> void:
 	update_heart_tree_display()
+
+func _on_interaction_prompt_updated(text: String, visible: bool) -> void:
+	interaction_prompt.text = text
+	interaction_prompt.visible = visible
 
 func _on_equipment_button_pressed() -> void:
 	equipment_panel.visible = not equipment_panel.visible

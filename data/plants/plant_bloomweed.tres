@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="PlantData" format=3]
+
+[ext_resource type="Script" path="res://data/plants/plant_data.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://d0lx2v1hcfwbp" path="res://Sprites/Items/Food/SeedBig1.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b20qfvxm55ohc" path="res://Sprites/Items/Resource/Branch.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cr22lkb4fhfb" path="res://Sprites/FX/Particle/LeafPink.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://t4cy74r261db" path="res://Sprites/Items/Food/Honey.png" id="5"]
+
+[resource]
+script = ExtResource("1")
+id = "bloomweed"
+display_name = "Bloomweed"
+description = "A hardy weed that bursts into luminescent flowers. Its essence-rich blooms are prized by alchemists."
+grow_time = 60.0
+life_essence_reward = 15
+rarity = 1
+sprite = ExtResource("4")
+growth_stages = [ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")]
